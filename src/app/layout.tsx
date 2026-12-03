@@ -9,6 +9,7 @@ import WeglotLoader from '@/components/WeglotLoader'
 import LanguageSwitcher from '@/components/LanguageSwitcher'
 import CookieConsent from '@/components/CookieConsent'
 import CookieFloatingButton from '@/components/CookieFloatingButton'
+import GoogleCustomerReviewsBadge from '@/components/GoogleCustomerReviewsBadge'
 import GoogleTagManager, { GoogleTagManagerNoScript } from '@/components/GoogleTagManager'
 import OrganizationJsonLd from '@/components/seo/OrganizationJsonLd'
 import { SITE_URL } from '@/lib/site'
@@ -123,6 +124,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <LanguageSwitcher variant="float" />
           <CookieConsent />
           <CookieFloatingButton />
+          <GoogleCustomerReviewsBadge />
         </Providers>
         <WeglotLoader />
       </body>

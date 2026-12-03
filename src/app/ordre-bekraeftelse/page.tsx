@@ -4,6 +4,7 @@ import Stripe from 'stripe'
 import { CheckCircle2, Package, Truck, CreditCard, MapPin, ArrowRight } from 'lucide-react'
 import ClearCart from './ClearCart'
 import RetligGaranti from '@/components/RetligGaranti'
+import GoogleCustomerReviewsOptIn from '@/components/GoogleCustomerReviewsOptIn'
 
 export const dynamic = 'force-dynamic'
 
@@ -78,9 +79,20 @@ export default async function OrderConfirmationPage({
   const subtotal = (session.amount_subtotal ?? 0)
   const orderNo = session.id.replace(/^cs_(test_|live_)?/, '').slice(0, 10).toUpperCase()
 
+  // Estimeret leveringsdato til Google Kundeanmeldelser (YYYY-MM-DD)
+  const _eta = new Date()
+  _eta.setDate(_eta.getDate() + (isPickup ? 2 : country === 'DK' ? 3 : 5))
+  const estimatedDeliveryDate = _eta.toISOString().slice(0, 10)
+
   return (
     <main className="bg-gray-50 min-h-screen py-12 sm:py-16">
       <ClearCart />
+      <GoogleCustomerReviewsOptIn
+        orderId={orderNo}
+        email={cd?.email}
+        deliveryCountry={country}
+        estimatedDeliveryDate={estimatedDeliveryDate}
+      />
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-10">
